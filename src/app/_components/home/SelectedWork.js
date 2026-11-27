@@ -39,13 +39,10 @@ function ProjectCard({ project, index }) {
           className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.045]"
         />
 
-        {/* Image treatment */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#100A06]/95 via-[#100A06]/25 to-transparent opacity-90 transition-opacity duration-500 group-hover:opacity-75" />
 
-        {/* Subtle copper tint */}
         <div className="absolute inset-0 bg-[#A65322]/[0.06] mix-blend-color" />
 
-        {/* Project information */}
         <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 sm:p-[17px]">
           <div className="min-w-0">
             <span className="mb-1.5 block text-[8px] font-medium uppercase tracking-[0.2em] text-[#E4A06C] sm:text-[9px]">
@@ -76,10 +73,9 @@ export default function SelectedWork() {
     <section
       id="work"
       aria-labelledby="selected-work-heading"
-      className="relative border-t border-[#8D6748]/15 bg-[#100C0A] px-6 py-14 sm:px-10 sm:py-16 lg:px-[7%] lg:py-[26px]"
+      className="relative border-t border-[#8D6748]/15 bg-transparent "
     >
       <div className="mx-auto grid max-w-[1320px] grid-cols-1 gap-8 lg:grid-cols-[0.78fr_3fr] lg:items-center lg:gap-9">
-        {/* Section introduction */}
         <div className="flex items-start justify-between gap-5 lg:block">
           <div>
             <span className="mb-3 block text-[9px] font-medium uppercase tracking-[0.24em] text-[#C47A42] lg:hidden">
@@ -100,7 +96,6 @@ export default function SelectedWork() {
             <div className="mt-7 hidden h-px w-10 bg-[#806044]/60 lg:block" />
           </div>
 
-          {/* Mobile view-all link */}
           <Link
             href="/work"
             className="group mt-2 flex shrink-0 items-center gap-2 text-[11px] text-[#D6C7B7] transition-colors hover:text-[#E69A60] lg:hidden"
@@ -110,7 +105,6 @@ export default function SelectedWork() {
           </Link>
         </div>
 
-        {/* Project cards */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-[22px]">
           {projects.map((project, index) => (
             <ProjectCard key={project.id} project={project} index={index} />
@@ -118,7 +112,6 @@ export default function SelectedWork() {
         </div>
       </div>
 
-      {/* Desktop view-all link */}
       <div className="mx-auto mt-5 hidden max-w-[1320px] justify-end lg:flex">
         <Link
           href="/work"

@@ -6,6 +6,7 @@ import * as THREE from "three";
 const VERTEX = /* glsl */ `
 uniform float uTime;
 uniform vec2 uSize;
+uniform float uMobile;
 
 varying vec2 vUv;
 varying vec3 vWorld;
@@ -21,9 +22,12 @@ vec3 centerline(float s, float t) {
 
   float x = (s - 0.41) * W * 1.45;
 
+  // Reduce vertical movement on mobile
+  float mobileCurve = mix(1.0, 0.45, uMobile);
+
   float y = (s - 0.5) * H * 0.85 + H * 0.05
-          + H * 0.13 * curve * sin(s * 5.4 - t * 0.30)
-          + H * 0.04 * sin(s * 11.0 - t * 0.55 + 1.7);
+          + H * 0.13 * curve * mobileCurve * sin(s * 5.4 - t * 0.30)
+          + H * 0.04 * mobileCurve * sin(s * 11.0 - t * 0.55 + 1.7);
 
   // Depth movement
   float z = 0.90 * sin(s * 3.3 - t * 0.21 + 0.8)
@@ -60,12 +64,15 @@ void main() {
 
   vec3 B = B0 * cos(theta) + N0 * sin(theta);
 
-  // Broader ribbon surface
+  // Original ribbon width
   float width = H * (
     0.34 + 0.10 * sin(s * 3.0 + 0.6 - t * 0.2)
   ) * (
     1.0 + 0.025 * sin(t * 0.33 + 0.8)
   );
+
+  // Narrower ribbon on mobile only
+  width *= mix(1.0, 0.48, uMobile);
 
   vec3 pos = P + B * (v - 0.5) * width;
 
@@ -170,98 +177,93 @@ void main() {
 
   float band = exp(-d * d);
 
-  // Delicate edges
- // Soft outer glow around both ribbon edges
-float topDistance = v - 0.965;
-float bottomDistance = v - 0.035;
+  // Soft outer glow around both ribbon edges
+  float topDistance = v - 0.965;
+  float bottomDistance = v - 0.035;
 
-// Broad, soft halo
-float topGlow = exp(-pow(topDistance / 0.065, 2.0));
-float bottomGlow = exp(-pow(bottomDistance / 0.065, 2.0));
+  float topGlow = exp(-pow(topDistance / 0.065, 2.0));
+  float bottomGlow = exp(-pow(bottomDistance / 0.065, 2.0));
 
-// Narrow, brighter edge highlight
-float topCore = exp(-pow(topDistance / 0.012, 2.0));
-float bottomCore = exp(-pow(bottomDistance / 0.012, 2.0));
+  // Narrower, brighter edge highlight
+  float topCore = exp(-pow(topDistance / 0.012, 2.0));
+  float bottomCore = exp(-pow(bottomDistance / 0.012, 2.0));
 
-float edgeGlow = topGlow + bottomGlow * 0.75;
-float edgeCore = topCore + bottomCore * 0.75;
+  float edgeGlow = topGlow + bottomGlow * 0.75;
+  float edgeCore = topCore + bottomCore * 0.75;
 
   // Base surface lighting
-float body =
+  float body =
     0.20 +
     0.40 * diff * diff +
     0.55 * fres +
     0.50 * sheen;
 
-// Surface highlights
-float light =
+  // Surface highlights
+  float light =
     body * strands * 0.65 +
     band * (0.12 + 0.45 * fres + 0.25 * sheen);
 
-light *= uIntensity;
+  light *= uIntensity;
 
-float l = clamp(light, 0.0, 1.0);
+  float l = clamp(light, 0.0, 1.0);
 
-// Copper material
-vec3 deep = vec3(0.30, 0.105, 0.045);
-vec3 copper = vec3(0.72, 0.32, 0.13);
-vec3 hot = vec3(0.96, 0.66, 0.43);
+  // Copper material
+  vec3 deep = vec3(0.30, 0.105, 0.045);
+  vec3 copper = vec3(0.72, 0.32, 0.13);
+  vec3 hot = vec3(0.96, 0.66, 0.43);
 
-vec3 col = mix(
+  vec3 col = mix(
     deep,
     copper,
     clamp(l * 1.2, 0.0, 1.0)
-);
+  );
 
-col = mix(
+  col = mix(
     col,
     hot,
     clamp(
-        band * (0.4 + fres) + sheen * 0.5,
-        0.0,
-        1.0
+      band * (0.4 + fres) + sheen * 0.5,
+      0.0,
+      1.0
     )
-);
+  );
 
-// Glowing copper edges
-vec3 edgeColor = vec3(1.0, 0.52, 0.25);
-vec3 edgeHighlight = vec3(1.0, 0.78, 0.56);
+  // Glowing copper edges
+  vec3 edgeColor = vec3(1.0, 0.52, 0.25);
+  vec3 edgeHighlight = vec3(1.0, 0.78, 0.56);
 
-// Soft glow
-col = mix(
+  col = mix(
     col,
     edgeColor,
     clamp(edgeGlow * 0.55, 0.0, 0.75)
-);
+  );
 
-// Bright, delicate edge reflections
-col = mix(
+  col = mix(
     col,
     edgeHighlight,
     clamp(edgeCore * 0.85, 0.0, 0.9)
-);
+  );
 
   // Fade edges and ends
   float edge =
     smoothstep(0.0, 0.05, v) *
     (1.0 - smoothstep(0.95, 1.0, v));
 
- float ends =
-  smoothstep(0.0, 0.22, s) *
-  (1.0 - smoothstep(0.78, 1.0, s));
+  float ends =
+    smoothstep(0.0, 0.22, s) *
+    (1.0 - smoothstep(0.78, 1.0, s));
 
-  // More translucent material
- float surfaceOpacity = 0.12 + 0.42 * l;
+  // Translucent material
+  float surfaceOpacity = 0.12 + 0.42 * l;
 
-// Let the edge glow remain visible even on darker sections
-float glowOpacity = edgeGlow * 0.22;
-float coreOpacity = edgeCore * 0.20;
+  float glowOpacity = edgeGlow * 0.22;
+  float coreOpacity = edgeCore * 0.20;
 
-float opacity = edge * ends * (
+  float opacity = edge * ends * (
     surfaceOpacity + glowOpacity + coreOpacity
-);
+  );
 
-gl_FragColor = vec4(col, clamp(opacity, 0.0, 0.85));
+  gl_FragColor = vec4(col, clamp(opacity, 0.0, 0.85));
 }
 `;
 
@@ -303,6 +305,8 @@ export default function RibbonScene({
 
     camera.position.set(0, 0, DISTANCE);
 
+    const mobileQuery = window.matchMedia("(max-width: 767px)");
+
     const material = new THREE.ShaderMaterial({
       vertexShader: VERTEX,
       fragmentShader: FRAGMENT,
@@ -311,6 +315,7 @@ export default function RibbonScene({
         uTime: { value: 0 },
         uSize: { value: new THREE.Vector2(1, 1) },
         uIntensity: { value: intensity },
+        uMobile: { value: mobileQuery.matches ? 1 : 0 },
       },
 
       transparent: true,
@@ -337,6 +342,15 @@ export default function RibbonScene({
     let frame = 0;
     let last = performance.now();
     let visible = true;
+
+    // Update mobile-specific shader behaviour
+    const updateMobile = () => {
+      material.uniforms.uMobile.value = mobileQuery.matches ? 1 : 0;
+      resize();
+      render();
+    };
+
+    mobileQuery.addEventListener("change", updateMobile);
 
     const resize = () => {
       const w = mount.clientWidth || 1;
@@ -402,6 +416,8 @@ export default function RibbonScene({
 
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
+
+      mobileQuery.removeEventListener("change", updateMobile);
 
       if (canvas.parentNode === mount) {
         mount.removeChild(canvas);

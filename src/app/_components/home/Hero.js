@@ -21,83 +21,137 @@ const services = [
 
 export default function Hero() {
   return (
-    <section className="relative z-10 flex flex-1 flex-col justify-between px-6 pb-10 pt-[11svh] md:px-12 md:pb-12 xl:px-[6.2vw] ">
-      <div>
+    <section
+      className="
+        relative z-10 flex flex-1 flex-col justify-between
+        px-6 pb-12 pt-[clamp(5rem,11svh,8rem)]
+        sm:px-8
+        md:min-h-[calc(100svh-5rem)] md:px-12 md:pb-12
+        xl:px-[6.2vw]
+      "
+    >
+      {/* Main Hero Content */}
+      <div className="w-full">
         {/* Eyebrow */}
-        <div className="flex items-center gap-5">
-          <span className="h-px w-14 bg-[#F8F1E8]/30" />
-          <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#F8F1E8]/80">
-            Software Engineer <span className="mx-2 text-[#F8F1E8]/50">/</span>{" "}
+        <div className="flex items-center gap-4 sm:gap-5">
+          <span className="h-px w-9 shrink-0 bg-[#F8F1E8]/30 sm:w-14" />
+
+          <p className="text-[0.62rem] font-medium uppercase tracking-[0.16em] text-[#F8F1E8]/80 sm:text-xs sm:tracking-[0.2em]">
+            Software Engineer
+            <span className="mx-2 text-[#F8F1E8]/40">/</span>
             Creative Developer
           </p>
         </div>
 
         {/* Headline */}
-        <h1 className="mt-8 font-display text-[clamp(3.25rem,min(7.2vw,15svh),8.5rem)] font-normal leading-[0.92] tracking-[-0.03em] text-[#F8F1E8]">
+        <h1
+          className="
+            mt-8 max-w-[1000px]
+            font-display font-normal
+            text-[clamp(3.5rem,12vw,5rem)]
+            leading-[0.91] tracking-[-0.045em]
+            text-[#F8F1E8]
+            sm:mt-10 sm:text-[clamp(4.5rem,9vw,6.5rem)]
+            md:text-[clamp(5rem,min(7.2vw,15svh),8.5rem)]
+            md:leading-[0.92] md:tracking-[-0.03em]
+          "
+        >
           Independent
           <br />
           Problem Solver.
         </h1>
 
-        {/* Supporting statement */}
-        <div className="mt-9 flex items-center gap-6">
-          <span className="h-[2px] w-24 shrink-0 bg-[#F15C24]" />
-          <p className="text-xs font-medium uppercase leading-relaxed tracking-[0.2em] text-[#F8F1E8] md:text-sm">
+        {/* Supporting Statement */}
+        <div className="mt-8 flex items-center gap-4 sm:mt-9 sm:gap-6">
+          <span className="h-[2px] w-12 shrink-0 bg-[#F15C24] sm:w-24" />
+
+          <p className="text-[0.65rem] font-medium uppercase leading-[1.7] tracking-[0.16em] text-[#F8F1E8] sm:text-sm sm:tracking-[0.2em]">
             Building digital
             <br />
             experiences that matter.
           </p>
         </div>
 
-        {/* Faint accent line */}
-        <span className="mt-5 block h-px w-16 bg-gradient-to-r from-[#F8F1E8]/30 to-transparent" />
+        {/* Accent Line */}
+        <span className="mt-5 block h-px w-14 bg-gradient-to-r from-[#F8F1E8]/30 to-transparent sm:w-16" />
 
-        {/* Buttons */}
-        <div className="mt-8 flex items-center gap-9">
+        {/* Actions */}
+        <div className="mt-8 flex items-center gap-7 sm:mt-9 sm:gap-9">
           <Link
             href="#work"
-            className="inline-flex h-12 items-center gap-2 rounded-full bg-[#F8F1E8] px-7 text-sm font-medium text-[#100C0A] transition-colors hover:bg-white"
+            className="
+              inline-flex h-11 items-center gap-2 rounded-full
+              bg-[#F8F1E8] px-6
+              text-xs font-medium text-[#100C0A]
+              transition-colors duration-300
+              hover:bg-white
+              sm:h-12 sm:px-7 sm:text-sm
+            "
           >
             View Work
             <ArrowUpRight size={15} strokeWidth={2} />
           </Link>
+
           <Link
             href="#about"
-            className="text-sm font-medium text-[#F8F1E8] transition-opacity hover:opacity-70"
+            className="
+              text-xs font-medium text-[#F8F1E8]
+              transition-opacity duration-300
+              hover:opacity-60
+              sm:text-sm
+            "
           >
             About Me
           </Link>
         </div>
       </div>
 
-      <ul className="mt-16 grid grid-cols-1 gap-6 md:ml-auto md:w-[96%] md:grid-cols-3 md:gap-0">
+      {/* Services */}
+      <ul
+        className="
+          mt-20 grid w-full grid-cols-1
+          border-t border-[#F8F1E8]/15
+          md:mt-16 md:ml-auto md:w-[96%]
+          md:grid-cols-3 md:border-t-0
+        "
+      >
         {services.map(({ icon: Icon, title, text }, i) => (
           <li
             key={title}
-            className={`flex items-center justify-center gap-5 px-6 ${
-              i > 0 ? "md:border-l md:border-[#F8F1E8]/20" : ""
-            }`}
+            className={`
+              flex items-center gap-5
+              border-b border-[#F8F1E8]/15
+              py-5
+              md:justify-center md:border-b-0 md:px-5 md:py-0
+              lg:gap-5 lg:px-6
+              ${i > 0 ? "md:border-l md:border-[#F8F1E8]/20" : ""}
+            `}
           >
             <Icon
-              size={20}
+              size={19}
               strokeWidth={1.25}
-              className="shrink-0 text-[#F8F1E8]/90"
+              className="shrink-0 text-[#F8F1E8]/90 sm:size-5"
             />
+
             <div>
-              <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#F8F1E8]">
+              <p className="text-[0.68rem] font-medium uppercase tracking-[0.14em] text-[#F8F1E8] sm:text-xs">
                 {title}
               </p>
-              <p className="mt-1 text-[0.8rem] text-[#F8F1E8]/65">{text}</p>
+
+              <p className="mt-1 text-[0.78rem] leading-relaxed text-[#F8F1E8]/65 sm:text-[0.8rem]">
+                {text}
+              </p>
             </div>
           </li>
         ))}
       </ul>
 
-      {/* Scroll indicator */}
+      {/* Scroll Indicator — Desktop */}
       <div className="absolute bottom-12 left-[3.9vw] hidden flex-col items-center gap-4 md:flex">
         <span className="rotate-180 text-[0.6rem] uppercase tracking-[0.3em] text-[#F8F1E8]/70 [writing-mode:vertical-rl]">
           Scroll
         </span>
+
         <span className="h-12 w-px bg-gradient-to-b from-[#F15C24] to-transparent" />
       </div>
     </section>
