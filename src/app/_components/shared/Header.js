@@ -4,7 +4,7 @@ import ThemeToggle from "@/app/_components/theme/Theme";
 
 const navigation = [
   { label: "Work", href: "#work" },
-  { label: "About", href: "#about" },
+  { label: "About", href: "/about" },
   { label: "Contact", href: "#contact" },
 ];
 
