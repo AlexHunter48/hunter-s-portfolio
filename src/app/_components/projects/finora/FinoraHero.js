@@ -31,14 +31,14 @@ const icons = {
   backend: <Code2 size={23} strokeWidth={1.8} />,
   feature: <Bell size={23} strokeWidth={1.8} />,
 };
-
 export default function FinoraHero() {
   return (
-    <section className="relative px-6 pb-0 pt-8 sm:px-10 lg:px-[7%]">
-      <div className="mx-auto max-w-[1440px]">
+    <section className="relative">
+      {/* Same container and side padding as the header and every other page */}
+      <div className="mx-auto w-full max-w-[1920px] px-6 pb-0 pt-8 sm:px-8 md:px-12 xl:px-[6.2vw]">
         <Link
           href="/#work"
-          className="mb-9 inline-flex items-center gap-2 text-xs text-[#F8F1E8]/80 transition-colors hover:text-[#C58A60]"
+          className="mb-5 inline-flex items-center gap-2 py-2 text-xs text-[#F8F1E8]/80 transition-colors hover:text-[#C58A60]"
         >
           <span aria-hidden="true">←</span>
           All projects
@@ -59,7 +59,7 @@ export default function FinoraHero() {
               accounted for.
             </h1>
 
-            <p className="mt-5 max-w-[440px] text-sm leading-[1.65] text-[#F8F1E8]/80">
+            <p className="mt-5 max-w-[440px] text-[15px] leading-[1.65] text-[#F8F1E8]/80 sm:text-sm">
               Finora is a personal finance platform that helps users track their
               spending, manage subscriptions and stay in control of their money.
               It brings everyday financial activity into one clearer, more
@@ -71,7 +71,7 @@ export default function FinoraHero() {
                 href="YOUR_FINORA_LIVE_URL"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#F15C24] px-6 py-3 text-xs font-semibold text-[#160F0A] transition-colors hover:bg-[#D94D1B]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#F15C24] px-6 py-3.5 text-xs font-semibold text-[#160F0A] transition-colors hover:bg-[#D94D1B] sm:py-3"
               >
                 Visit Live
                 <ArrowUpRight size={14} />
@@ -81,7 +81,7 @@ export default function FinoraHero() {
                 href="YOUR_FINORA_GITHUB_URL"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-[#F8F1E8]/40 px-6 py-3 text-xs font-semibold text-[#F8F1E8] transition-colors hover:border-[#C58A60] hover:text-[#C58A60]"
+                className="inline-flex items-center gap-2 rounded-full border border-[#F8F1E8]/40 px-6 py-3.5 text-xs font-semibold text-[#F8F1E8] transition-colors hover:border-[#C58A60] hover:text-[#C58A60] sm:py-3"
               >
                 View Code
                 <ArrowUpRight size={14} />
@@ -89,14 +89,15 @@ export default function FinoraHero() {
             </div>
           </div>
 
-          <div className="relative -mx-3 flex min-h-[260px] items-center justify-center sm:mx-0 lg:min-h-[390px]">
-            <div className="relative aspect-[1.45/1] w-full max-w-[680px]">
+          <div className="relative -mx-3 flex items-center justify-center sm:mx-0 lg:min-h-[390px]">
+            {/* Box matches the image's own shape on small screens, desktop keeps your original */}
+            <div className="relative aspect-[2.3/1] w-full max-w-[680px] lg:aspect-[1.45/1]">
               <Image
                 src="/finora-hero2.webp"
                 alt="A woman using her phone with a Finora subscription renewal notification"
                 fill
                 priority
-                sizes="(max-width: 1024px) 100vw, 60vw"
+                sizes="(max-width: 1023px) 100vw, 60vw"
                 className="object-contain"
               />
             </div>
@@ -121,7 +122,7 @@ export default function FinoraHero() {
                   {item.label}
                 </p>
 
-                <p className="mt-0.5 text-[0.65rem] leading-relaxed text-[#F8F1E8]/70 sm:text-xs">
+                <p className="mt-0.5 text-[0.7rem] leading-relaxed text-[#F8F1E8]/70 sm:text-xs">
                   {item.value}
                 </p>
               </div>

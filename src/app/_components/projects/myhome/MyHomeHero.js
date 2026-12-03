@@ -67,18 +67,16 @@ const icons = {
 
 export default function MyHomeHero() {
   return (
-    <section className="relative px-6 pb-0 pt-8 sm:px-10 lg:px-[7%]">
-      <div className="mx-auto max-w-[1440px]">
-        {/* Project breadcrumb */}
+    <section className="relative">
+      <div className="mx-auto w-full max-w-[1920px] px-6 pb-0 pt-8 sm:px-8 md:px-12 xl:px-[6.2vw]">
         <Link
           href="/#work"
-          className="mb-9 inline-flex items-center gap-2 text-xs text-[#F8F1E8]/80 transition-colors hover:text-[#C58A60]"
+          className="mb-5 inline-flex items-center gap-2 py-2 text-xs text-[#F8F1E8]/80 transition-colors hover:text-[#C58A60]"
         >
           <span aria-hidden="true">←</span>
           All projects
         </Link>
 
-        {/* Hero content */}
         <div className="grid items-center gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-4">
           <div className="relative z-10">
             <p className="mb-3 flex items-center gap-2 text-[0.65rem] font-medium uppercase tracking-[0.16em] text-[#F8F1E8]">
@@ -91,7 +89,7 @@ export default function MyHomeHero() {
               <span className="text-[#F15C24]">experience.</span>
             </h1>
 
-            <p className="mt-5 max-w-[440px] text-sm leading-[1.65] text-[#F8F1E8]/80">
+            <p className="mt-5 max-w-[440px] text-[15px] leading-[1.65] text-[#F8F1E8]/80 sm:text-sm">
               MyHome is a modern property marketplace that connects property
               owners directly with buyers and renters. Through intuitive
               discovery, location-based insights and real-time communication, it
@@ -103,7 +101,7 @@ export default function MyHomeHero() {
                 href="https://my-home-three-nu.vercel.app"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#F15C24] px-6 py-3 text-xs font-semibold text-[#160F0A] transition-colors hover:bg-[#D94D1B]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#F15C24] px-6 py-3.5 text-xs font-semibold text-[#160F0A] transition-colors hover:bg-[#D94D1B] sm:py-3"
               >
                 Visit Live
                 <ArrowUpRight size={14} />
@@ -113,7 +111,7 @@ export default function MyHomeHero() {
                 href="YOUR_GITHUB_REPOSITORY_URL"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-[#F8F1E8]/40 px-6 py-3 text-xs font-semibold text-[#F8F1E8] transition-colors hover:border-[#C58A60] hover:text-[#C58A60]"
+                className="inline-flex items-center gap-2 rounded-full border border-[#F8F1E8]/40 px-6 py-3.5 text-xs font-semibold text-[#F8F1E8] transition-colors hover:border-[#C58A60] hover:text-[#C58A60] sm:py-3"
               >
                 View Code
                 <ArrowUpRight size={14} />
@@ -122,14 +120,15 @@ export default function MyHomeHero() {
           </div>
 
           {/* Laptop visual */}
-          <div className="relative -mx-3 flex min-h-[260px] items-center justify-center sm:mx-0 lg:min-h-[390px]">
-            <div className="relative aspect-[1.45/1] w-full max-w-[680px]">
+          <div className="relative -mx-3 flex items-center justify-center sm:mx-0 lg:min-h-[390px]">
+            {/* Box matches the image's own shape on small screens, desktop keeps your original */}
+            <div className="relative aspect-[2.28/1] w-full max-w-[680px] lg:aspect-[1.45/1]">
               <Image
-                src="/hero.webp"
+                src="/images/hero.webp"
                 alt="MyHome property marketplace displayed on a laptop"
                 fill
                 priority
-                sizes="(max-width: 1024px) 100vw, 60vw"
+                sizes="(max-width: 1023px) 100vw, 60vw"
                 className="object-contain"
               />
             </div>
@@ -153,7 +152,7 @@ export default function MyHomeHero() {
                 <p className="text-xs font-semibold text-[#F8F1E8]">
                   {item.label}
                 </p>
-                <p className="mt-0.5 text-[0.65rem] leading-relaxed text-[#F8F1E8]/70 sm:text-xs">
+                <p className="mt-0.5 text-[0.7rem] leading-relaxed text-[#F8F1E8]/70 sm:text-xs">
                   {item.value}
                 </p>
               </div>

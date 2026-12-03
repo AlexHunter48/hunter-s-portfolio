@@ -74,8 +74,7 @@ function FeatureList({ items }) {
     </ul>
   );
 }
-
-function ProjectImage({ src, alt, className = "" }) {
+function ProjectImage({ src, alt, sizes = "(max-width: 1023px) 100vw, 50vw" }) {
   return (
     <div className="relative flex w-full items-center justify-center overflow-hidden rounded-xl">
       <Image
@@ -84,7 +83,7 @@ function ProjectImage({ src, alt, className = "" }) {
         width={1600}
         height={900}
         className="h-auto w-full object-contain object-center"
-        sizes="(max-width: 768px) 100vw, 50vw"
+        sizes={sizes}
       />
     </div>
   );
@@ -92,13 +91,15 @@ function ProjectImage({ src, alt, className = "" }) {
 
 export default function ProjectOverview() {
   return (
-    <section className="relative px-6 sm:px-10 lg:px-[7%]">
-      <div className="mx-auto max-w-[1440px]">
-        <div className="grid items-center gap-7 border-b border-[#F8F1E8]/15 py-6 md:grid-cols-[1fr_0.8fr_1fr] md:gap-7">
-          <div>
+    <section className="relative">
+      {/* Same container and side padding as the header and every other page */}
+      <div className="mx-auto w-full max-w-[1920px] px-6 sm:px-8 md:px-12 xl:px-[6.2vw]">
+        {/* Opportunity, image, solution */}
+        <div className="grid items-start gap-7 border-b border-[#F8F1E8]/15 py-6 md:grid-cols-2 md:gap-x-10 md:gap-y-8 lg:grid-cols-[1fr_0.8fr_1fr] lg:items-center lg:gap-7">
+          <div className="order-1">
             <SectionHeading>The opportunity</SectionHeading>
 
-            <p className="text-xs leading-[1.7] text-[#F8F1E8]/85 sm:text-sm">
+            <p className="text-[15px] leading-[1.7] text-[#F8F1E8]/85 sm:text-sm">
               Finding the right property can be unnecessarily complicated.
               Fragmented listings, limited information and reliance on
               intermediaries often make the process difficult for both property
@@ -106,16 +107,18 @@ export default function ProjectOverview() {
             </p>
           </div>
 
-          <ProjectImage
-            src="/opportunity.webp"
-            alt="Contemporary residential property"
-            className="aspect-[1.65/1]"
-          />
+          <div className="order-2 md:order-3 md:col-span-2 md:mx-auto md:w-full md:max-w-[520px] lg:order-2 lg:col-span-1 lg:max-w-none">
+            <ProjectImage
+              src="/images/opportunity.webp"
+              alt="Contemporary residential property"
+              sizes="(max-width: 767px) 100vw, (max-width: 1023px) 520px, 28vw"
+            />
+          </div>
 
-          <div>
+          <div className="order-3 md:order-2 lg:order-3">
             <SectionHeading>The solution</SectionHeading>
 
-            <p className="text-xs leading-[1.7] text-[#F8F1E8]/85 sm:text-sm">
+            <p className="text-[15px] leading-[1.7] text-[#F8F1E8]/85 sm:text-sm">
               MyHome brings property discovery, listing management and direct
               communication into one cohesive platform, giving users the tools
               to explore properties, make informed decisions and connect with
@@ -124,11 +127,12 @@ export default function ProjectOverview() {
           </div>
         </div>
 
-        <div className="grid items-center gap-7 border-b border-[#F8F1E8]/15 py-6 lg:grid-cols-[0.48fr_1.52fr] lg:gap-10">
+        {/* Property discovery */}
+        <div className="grid items-center gap-7 border-b border-[#F8F1E8]/15 py-6 lg:grid-cols-[0.7fr_1.3fr] lg:gap-10 xl:grid-cols-[0.48fr_1.52fr]">
           <div>
             <SectionHeading>Property discovery</SectionHeading>
 
-            <p className="text-xs leading-[1.7] text-[#F8F1E8]/80 sm:text-sm">
+            <p className="text-[15px] leading-[1.7] text-[#F8F1E8]/80 sm:text-sm">
               A clean, intuitive browsing experience that helps users find the
               right property faster, with powerful search, filters and verified
               listings.
@@ -138,23 +142,26 @@ export default function ProjectOverview() {
           </div>
 
           <ProjectImage
-            src="/property-discovery.webp"
+            src="/images/property-discovery.webp"
             alt="MyHome property listings and search interface"
-            className="aspect-[1.65/1]"
+            sizes="(max-width: 1023px) 100vw, 70vw"
           />
         </div>
 
+        {/* Location intelligence: text first on phones and iPad, image left on desktop */}
         <div className="grid items-center gap-7 border-b border-[#F8F1E8]/15 py-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
-          <ProjectImage
-            src="/location-map.webp"
-            alt="MyHome interactive property map"
-            className="aspect-[1.65/1]"
-          />
+          <div className="order-2 lg:order-1">
+            <ProjectImage
+              src="/images/location-map.webp"
+              alt="MyHome interactive property map"
+              sizes="(max-width: 1023px) 100vw, 55vw"
+            />
+          </div>
 
-          <div>
+          <div className="order-1 lg:order-2">
             <SectionHeading>Location intelligence</SectionHeading>
 
-            <p className="text-xs leading-[1.7] text-[#F8F1E8]/80 sm:text-sm">
+            <p className="text-[15px] leading-[1.7] text-[#F8F1E8]/80 sm:text-sm">
               An interactive map and location insights that help users explore
               properties in context and make more informed decisions.
             </p>
@@ -163,11 +170,12 @@ export default function ProjectOverview() {
           </div>
         </div>
 
+        {/* Real-time communication */}
         <div className="grid items-center gap-7 border-b border-[#F8F1E8]/15 py-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-10">
           <div>
             <SectionHeading>Real-time communication</SectionHeading>
 
-            <p className="text-xs leading-[1.7] text-[#F8F1E8]/80 sm:text-sm">
+            <p className="text-[15px] leading-[1.7] text-[#F8F1E8]/80 sm:text-sm">
               A built-in messaging experience that allows interested buyers and
               renters to connect directly with property owners, ask questions
               and move forward with enquiries.
@@ -179,15 +187,16 @@ export default function ProjectOverview() {
           <ProjectImage
             src="/messaging.webp"
             alt="MyHome messaging interface showing a conversation between a property seeker and an owner"
-            className="aspect-[1.65/1]"
+            sizes="(max-width: 1023px) 100vw, 55vw"
           />
         </div>
 
-        <div className="grid gap-8 py-7 md:grid-cols-[1fr_1fr] md:gap-10">
+        {/* Tech stack and impact */}
+        <div className="grid gap-8 py-7 lg:grid-cols-[1fr_1fr] lg:gap-10">
           <div>
             <SectionHeading>Tech stack</SectionHeading>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-2">
               {technologies.map((tech) => {
                 const Icon = tech.icon;
 
@@ -198,7 +207,7 @@ export default function ProjectOverview() {
                   >
                     <Icon size={23} color={tech.color} className="shrink-0" />
 
-                    <span className="text-sm font-medium text-[#E9DED3]">
+                    <span className="min-w-0 text-sm font-medium text-[#E9DED3]">
                       {tech.name}
                     </span>
                   </div>
@@ -207,10 +216,10 @@ export default function ProjectOverview() {
             </div>
           </div>
 
-          <div className="border-t border-[#F8F1E8]/15 pt-7 md:border-l md:border-t-0 md:pl-10 md:pt-0">
+          <div className="border-t border-[#F8F1E8]/15 pt-7 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
             <SectionHeading>The impact</SectionHeading>
 
-            <p className="mt-4 max-w-[510px] text-xs leading-[1.8] text-[#F8F1E8]/80 sm:text-sm">
+            <p className="mt-4 max-w-[510px] text-[15px] leading-[1.8] text-[#F8F1E8]/80 sm:text-sm">
               A functional, user-focused property marketplace that brings
               together property discovery, location intelligence and direct
               communication in one seamless experience.

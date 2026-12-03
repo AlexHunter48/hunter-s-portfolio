@@ -3,17 +3,18 @@ import { ArrowUpRight, Award } from "lucide-react";
 export default function AboutCertificates() {
   return (
     <section className="border-t border-white/10">
-      <div className="mx-auto max-w-[1440px] px-6 py-24 sm:px-10 lg:px-16 lg:py-28">
-        <div className="mb-12">
+      {/* Same container and side padding as the header and every other section */}
+      <div className="mx-auto w-full max-w-[1920px] px-6 py-16 sm:px-8 sm:py-24 md:px-12 lg:py-28 xl:px-[6.2vw]">
+        <div className="mb-10 sm:mb-12">
           <span className="text-[10px] uppercase tracking-[0.3em] text-[#F15C24]">
             05 / Learning & growth
           </span>
 
-          <h2 className="mt-5 font-serif text-5xl sm:text-6xl">
+          <h2 className="mt-5 font-serif text-[clamp(2.25rem,12.3vw,3rem)] sm:text-6xl">
             Certifications.
           </h2>
 
-          <p className="mt-5 max-w-lg text-sm leading-[1.8] text-[#A99D93]">
+          <p className="mt-5 max-w-lg text-[15px] leading-[1.8] text-[#A99D93] sm:text-sm">
             Always learning, always improving. A few milestones along the way.
           </p>
         </div>
@@ -31,7 +32,7 @@ export default function AboutCertificates() {
                   Certificate coming soon
                 </p>
 
-                <p className="mt-2 text-xs text-[#75665B]">
+                <p className="mt-2 text-[13px] text-[#75665B] sm:text-xs">
                   A new learning milestone.
                 </p>
               </div>

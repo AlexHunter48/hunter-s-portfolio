@@ -16,12 +16,13 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative z-10 overflow-hidden border-t border-[#F8F1E8]/10 bg-[#160F0A]/55 px-6 py-28 sm:px-10 sm:py-36 lg:px-[7%] lg:py-44"
+      className="relative z-10 overflow-hidden border-t border-[#F8F1E8]/10 bg-[#160F0A]/55 py-24 sm:py-32 lg:py-44"
     >
-      <div className="relative mx-auto max-w-[1440px]">
+      {/* Same container and side padding as Header, Hero, SelectedWork and About */}
+      <div className="relative mx-auto w-full max-w-[1920px] px-6 sm:px-8 md:px-12 xl:px-[6.2vw]">
         {/* Eyebrow */}
         <div className="flex items-center gap-4">
-          <span className="h-px w-10 bg-[#F15C24]" />
+          <span className="h-px w-10 shrink-0 bg-[#F15C24]" />
 
           <span className="text-[0.65rem] font-medium uppercase tracking-[0.22em] text-[#F8F1E8]/60">
             The next conversation
@@ -31,13 +32,13 @@ export default function ContactSection() {
         {/* Main Content */}
         <div className="mt-10 grid gap-12 lg:grid-cols-[1.3fr_0.7fr] lg:items-end">
           <div>
-            <h2 className="max-w-[850px] font-display text-[clamp(3.5rem,8vw,8rem)] font-normal leading-[0.91] tracking-[-0.045em] text-[#F8F1E8]">
+            <h2 className="max-w-[850px] font-display text-[clamp(2.6rem,14.5vw,3.5rem)] font-normal leading-[0.91] tracking-[-0.045em] text-[#F8F1E8] sm:text-[clamp(3.5rem,8vw,8rem)]">
               Have something
               <br />
               worth <span className="text-[#C58A60]">solving?</span>
             </h2>
 
-            <p className="mt-8 max-w-[470px] text-sm leading-[1.9] text-[#F8F1E8]/60 sm:text-base">
+            <p className="mt-8 max-w-[470px] text-sm leading-[1.9] text-[#F8F1E8]/70 sm:text-base xl:text-[#F8F1E8]/60">
               Whether you have an idea, a challenging problem or simply want to
               explore what's possible, I'd be glad to hear from you.
             </p>
@@ -63,14 +64,14 @@ export default function ContactSection() {
               />
             </a>
 
-            <div className="mt-5 flex items-center gap-6">
+            <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1">
               {contactLinks.map((link) => (
                 <a
                   key={link.label}
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-1.5 text-xs text-[#F8F1E8]/50 transition-colors hover:text-[#C58A60]"
+                  className="group inline-flex items-center gap-1.5 py-2 text-xs text-[#F8F1E8]/50 transition-colors hover:text-[#C58A60]"
                 >
                   {link.label}
                   <ArrowUpRight
@@ -82,31 +83,6 @@ export default function ContactSection() {
             </div>
           </div>
         </div>
-
-        {/* Bottom Row */}
-        {/* <div className="mt-24 flex flex-col gap-8  pt-7 sm:mt-32 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[0.65rem] uppercase tracking-[0.18em] text-[#F8F1E8]/40">
-            Open to meaningful collaborations
-          </p>
-
-          <div className="flex items-center gap-8">
-            {contactLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-1.5 text-xs text-[#F8F1E8]/65 transition-colors hover:text-[#C58A60]"
-              >
-                {link.label}
-                <ArrowUpRight
-                  size={12}
-                  className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                />
-              </a>
-            ))}
-          </div>
-        </div> */}
       </div>
     </section>
   );

@@ -1,6 +1,7 @@
 import { Instrument_Serif, Manrope, Geist_Mono } from "next/font/google";
 import "@/app/globals.css";
 import ThemeProvider from "./providers";
+import Header from "./_components/shared/Header";
 
 const instrumentSerif = Instrument_Serif({
   variable: "--font-instrument-serif",
