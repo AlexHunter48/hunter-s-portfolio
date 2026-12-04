@@ -26,26 +26,20 @@ void main() {
   vec2 p = vec2(v_uv.x * u_aspect, v_uv.y);
   float t = u_time;
 
-  // 1. Main flowing movement
-  // A broad wave travelling slowly across the artwork.
   float phase = p.x * 1.5 - t * 0.32;
 
   float primaryWave = sin(
     phase + sin(p.x * 0.7 - t * 0.12) * 0.65
   );
 
-  // 2. Secondary movement
-  // Adds depth without creating competing vibrations.
   float secondaryWave = sin(
     p.x * 0.85 - t * 0.20 + p.y * 1.5
   );
 
-  // 3. Gentle horizontal flow
   float horizontalWave = sin(
     p.x * 1.1 - t * 0.24 + p.y * 2.0
   );
 
-  // 4. Combine the movements
   float verticalFlow =
     primaryWave * 0.018 +
     secondaryWave * 0.006;
@@ -60,7 +54,6 @@ void main() {
 
   offset *= u_motion;
 
-  // Correct for image aspect ratio
   vec2 distortedUV = v_uv + vec2(
     offset.x / u_aspect,
     offset.y
@@ -109,9 +102,6 @@ export default function RibbonArt({ src, className = "" }) {
 
     const startedAt = performance.now();
 
-    // --------------------------------
-    // Shader compilation
-    // --------------------------------
     const compileShader = (type, source) => {
       const shader = gl.createShader(type);
 
@@ -128,13 +118,6 @@ export default function RibbonArt({ src, className = "" }) {
       const infoLog = gl.getShaderInfoLog(shader);
       const glError = gl.getError();
 
-      // console.log("SHADER DEBUG:", {
-      //   shaderType: type === gl.VERTEX_SHADER ? "VERTEX" : "FRAGMENT",
-      //   compileStatus: status,
-      //   infoLog: infoLog,
-      //   glError: glError,
-      //   source: gl.getShaderSource(shader),
-      // });
 
       if (!status) {
         gl.deleteShader(shader);
@@ -153,9 +136,6 @@ export default function RibbonArt({ src, className = "" }) {
       return;
     }
 
-    // --------------------------------
-    // Create program
-    // --------------------------------
 
     program = gl.createProgram();
 
@@ -182,9 +162,6 @@ export default function RibbonArt({ src, className = "" }) {
 
     gl.useProgram(program);
 
-    // --------------------------------
-    // Fullscreen geometry
-    // --------------------------------
 
     buffer = gl.createBuffer();
 
@@ -202,18 +179,12 @@ export default function RibbonArt({ src, className = "" }) {
 
     gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
 
-    // --------------------------------
-    // Uniform locations
-    // --------------------------------
 
     const uTime = gl.getUniformLocation(program, "u_time");
     const uAspect = gl.getUniformLocation(program, "u_aspect");
     const uTex = gl.getUniformLocation(program, "u_tex");
     const uMotion = gl.getUniformLocation(program, "u_motion");
 
-    // --------------------------------
-    // Resize canvas
-    // --------------------------------
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -230,9 +201,6 @@ export default function RibbonArt({ src, className = "" }) {
       gl.viewport(0, 0, width, height);
     };
 
-    // --------------------------------
-    // Render
-    // --------------------------------
 
     const draw = (now) => {
       const elapsed = (now - startedAt) / 1000;
@@ -245,9 +213,6 @@ export default function RibbonArt({ src, className = "" }) {
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     };
 
-    // --------------------------------
-    // Animation loop
-    // --------------------------------
 
     const tick = () => {
       if (cancelled) return;
@@ -259,9 +224,6 @@ export default function RibbonArt({ src, className = "" }) {
       frame = requestAnimationFrame(tick);
     };
 
-    // --------------------------------
-    // Load artwork texture
-    // --------------------------------
 
     const image = new Image();
 
@@ -323,9 +285,6 @@ export default function RibbonArt({ src, className = "" }) {
 
     image.src = src;
 
-    // --------------------------------
-    // Resize observer
-    // --------------------------------
 
     const resizeObserver = new ResizeObserver(() => {
       if (!loaded) return;
@@ -336,9 +295,6 @@ export default function RibbonArt({ src, className = "" }) {
 
     resizeObserver.observe(canvas);
 
-    // --------------------------------
-    // Visibility observer
-    // --------------------------------
 
     const intersectionObserver = new IntersectionObserver(([entry]) => {
       onScreen = entry.isIntersecting;
@@ -346,9 +302,6 @@ export default function RibbonArt({ src, className = "" }) {
 
     intersectionObserver.observe(canvas);
 
-    // --------------------------------
-    // Cleanup
-    // --------------------------------
 
     return () => {
       cancelled = true;
@@ -369,10 +322,10 @@ export default function RibbonArt({ src, className = "" }) {
 
   return (
     <div className={`relative ${className}`}>
-      {/* Static fallback */}
+
       <img src={src} alt="" draggable="false" className="block h-auto w-full" />
 
-      {/* Animated artwork */}
+
       <canvas
         ref={canvasRef}
         aria-hidden="true"

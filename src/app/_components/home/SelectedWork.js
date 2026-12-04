@@ -31,7 +31,7 @@ function ProjectCard({ project, index }) {
         featured ? "sm:col-span-2 lg:col-span-1" : ""
       }`}
     >
-      {/* Project image */}
+
       <div
         className={`relative aspect-[1.85/1] overflow-hidden lg:aspect-[2.15/1] ${
           featured ? "sm:aspect-[2.6/1]" : "sm:aspect-[2.1/1]"
@@ -50,7 +50,7 @@ function ProjectCard({ project, index }) {
           className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.045]"
         />
 
-        {/* Stronger shade on small cards so the text stays readable */}
+
         <div className="absolute inset-0 bg-gradient-to-t from-[#100A06]/95 via-[#100A06]/45 to-transparent opacity-90 transition-opacity duration-500 group-hover:opacity-75 xl:via-[#100A06]/25" />
 
         <div className="absolute inset-0 bg-[#A65322]/[0.06] mix-blend-color" />
@@ -70,7 +70,7 @@ function ProjectCard({ project, index }) {
             </p>
           </div>
 
-          {/* Arrow */}
+
           <span className="mb-0.5 flex h-[31px] w-[31px] shrink-0 items-center justify-center rounded-full border border-[#F5EDE3]/65 text-[#F5EDE3] transition-all duration-300 group-hover:border-[#E18A4D] group-hover:bg-[#E18A4D] group-hover:text-[#160D08]">
             <ArrowUpRight />
           </span>
@@ -87,7 +87,7 @@ export default function SelectedWork() {
       aria-labelledby="selected-work-heading"
       className="relative border-t border-[#8D6748]/15 bg-transparent"
     >
-      {/* Same container and side padding as the Header and Hero, so the left edges line up */}
+
       <div className="mx-auto w-full max-w-[1920px] px-6 py-12 sm:px-8 sm:py-14 md:px-12 xl:px-[6.2vw] xl:py-10">
         <div className="grid grid-cols-1 gap-8 xl:grid-cols-[0.78fr_3fr] xl:items-center xl:gap-9">
           <div className="flex flex-wrap items-start justify-between gap-x-5 gap-y-3 xl:block">

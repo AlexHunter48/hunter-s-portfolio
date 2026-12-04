@@ -26,7 +26,7 @@ export default function PerspectiveSection() {
       className="relative z-10 border-y border-[#F8F1E8]/10 bg-[#160F0A]/65 px-6 py-24 backdrop-blur-[2px] sm:px-10 sm:py-28 lg:px-[7%] lg:py-36"
     >
       <div className="mx-auto max-w-[1440px]">
-        {/* Section introduction */}
+
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <div>
             <div className="flex items-center gap-4">
@@ -57,7 +57,7 @@ export default function PerspectiveSection() {
           </div>
         </div>
 
-        {/* Principles */}
+
         <div className="mt-20 border-t border-[#F8F1E8]/15 sm:mt-24">
           {principles.map((principle) => (
             <div
@@ -79,7 +79,7 @@ export default function PerspectiveSection() {
           ))}
         </div>
 
-        {/* Closing statement */}
+
         <div className="mt-12 flex items-center justify-between gap-6 sm:mt-16">
           <p className="max-w-[500px] font-display text-xl leading-relaxed text-[#F8F1E8]/75 sm:text-2xl">
             Technology matters most when it solves something that matters.

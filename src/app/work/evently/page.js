@@ -5,6 +5,17 @@ import Header from "@/app/_components/shared/Header";
 import Footer from "@/app/_components/home/Footer";
 import EventlyProjectOverview from "@/app/_components/projects/evently/EventlyProjectOverview";
 
+export const metadata = {
+  title: "Evently — Event Discovery & Ticketing",
+  description:
+    "An event discovery and ticketing platform bringing people and experiences together. A case study by Opia prosper.",
+  openGraph: {
+    title: "Evently — Event Discovery & Ticketing | Opia Prosper",
+    description:
+      "An event discovery and ticketing platform bringing people and experiences together. A case study by Opia prosper.",
+  },
+};
+
 export default function EventlyPage() {
   return (
     <main

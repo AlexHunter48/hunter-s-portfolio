@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
-const VERTEX = /* glsl */ `
+const VERTEX = `
 uniform float uTime;
 uniform vec2 uSize;
 uniform float uMobile;
@@ -17,19 +17,16 @@ vec3 centerline(float s, float t) {
   float W = uSize.x;
   float H = uSize.y;
 
-  // Main flowing silhouette
   float curve = 1.0 + 0.30 * sin(t * 0.10);
 
   float x = (s - 0.41) * W * 1.45;
 
-  // Reduce vertical movement on mobile
   float mobileCurve = mix(1.0, 0.45, uMobile);
 
   float y = (s - 0.5) * H * 0.85 + H * 0.05
           + H * 0.13 * curve * mobileCurve * sin(s * 5.4 - t * 0.30)
           + H * 0.04 * mobileCurve * sin(s * 11.0 - t * 0.55 + 1.7);
 
-  // Depth movement
   float z = 0.90 * sin(s * 3.3 - t * 0.21 + 0.8)
           + 0.45 * sin(s * 7.1 - t * 0.37 + 2.4)
           + 0.35 * sin(s * 2.0 + t * 0.17);
@@ -43,7 +40,6 @@ void main() {
   float t = uTime;
   float H = uSize.y;
 
-  // Gentle breathing
   float breathe = 1.0 + 0.018 * sin(t * 0.33);
 
   vec3 P = centerline(s, t);
@@ -57,21 +53,18 @@ void main() {
   vec3 B0 = normalize(cross(vec3(0.0, 0.0, 1.0), T));
   vec3 N0 = cross(T, B0);
 
-  // Surface twisting
   float theta = 1.45 * sin(s * 3.6 - t * 0.22 + 0.5)
               + 0.80 * sin(s * 7.3 - t * 0.38)
               + 0.90 * s;
 
   vec3 B = B0 * cos(theta) + N0 * sin(theta);
 
-  // Original ribbon width
   float width = H * (
     0.34 + 0.10 * sin(s * 3.0 + 0.6 - t * 0.2)
   ) * (
     1.0 + 0.025 * sin(t * 0.33 + 0.8)
   );
 
-  // Narrower ribbon on mobile only
   width *= mix(1.0, 0.48, uMobile);
 
   vec3 pos = P + B * (v - 0.5) * width;
@@ -87,7 +80,7 @@ void main() {
 }
 `;
 
-const FRAGMENT = /* glsl */ `
+const FRAGMENT = `
 uniform float uTime;
 uniform float uIntensity;
 
@@ -128,7 +121,6 @@ void main() {
     N = -N;
   }
 
-  // Soft moving light
   vec3 L = normalize(
     vec3(
       0.8 * cos(t * 0.12),
@@ -144,7 +136,6 @@ void main() {
     2.0
   );
 
-  // Satin sheen
   vec3 Tn = normalize(vTangentW);
   vec3 Hv = normalize(L + V);
 
@@ -155,7 +146,6 @@ void main() {
     22.0
   );
 
-  // Fine surface texture
   float strands = 0.55 + 0.45 * noise(
     vec2(v * 70.0, s * 3.0 + t * 0.02)
   );
@@ -170,35 +160,30 @@ void main() {
 
   strands *= 0.88 + 0.24 * fine;
 
-  // Travelling highlight
   float pos = mod(t * 0.045, 1.5) - 0.25;
 
   float d = (s - pos) / 0.11;
 
   float band = exp(-d * d);
 
-  // Soft outer glow around both ribbon edges
   float topDistance = v - 0.965;
   float bottomDistance = v - 0.035;
 
   float topGlow = exp(-pow(topDistance / 0.065, 2.0));
   float bottomGlow = exp(-pow(bottomDistance / 0.065, 2.0));
 
-  // Narrower, brighter edge highlight
   float topCore = exp(-pow(topDistance / 0.012, 2.0));
   float bottomCore = exp(-pow(bottomDistance / 0.012, 2.0));
 
   float edgeGlow = topGlow + bottomGlow * 0.75;
   float edgeCore = topCore + bottomCore * 0.75;
 
-  // Base surface lighting
   float body =
     0.20 +
     0.40 * diff * diff +
     0.55 * fres +
     0.50 * sheen;
 
-  // Surface highlights
   float light =
     body * strands * 0.65 +
     band * (0.12 + 0.45 * fres + 0.25 * sheen);
@@ -207,7 +192,6 @@ void main() {
 
   float l = clamp(light, 0.0, 1.0);
 
-  // Copper material
   vec3 deep = vec3(0.30, 0.105, 0.045);
   vec3 copper = vec3(0.72, 0.32, 0.13);
   vec3 hot = vec3(0.96, 0.66, 0.43);
@@ -228,7 +212,6 @@ void main() {
     )
   );
 
-  // Glowing copper edges
   vec3 edgeColor = vec3(1.0, 0.52, 0.25);
   vec3 edgeHighlight = vec3(1.0, 0.78, 0.56);
 
@@ -244,7 +227,6 @@ void main() {
     clamp(edgeCore * 0.85, 0.0, 0.9)
   );
 
-  // Fade edges and ends
   float edge =
     smoothstep(0.0, 0.05, v) *
     (1.0 - smoothstep(0.95, 1.0, v));
@@ -253,7 +235,6 @@ void main() {
     smoothstep(0.0, 0.22, s) *
     (1.0 - smoothstep(0.78, 1.0, s));
 
-  // Translucent material
   float surfaceOpacity = 0.12 + 0.42 * l;
 
   float glowOpacity = edgeGlow * 0.22;
@@ -343,7 +324,6 @@ export default function RibbonScene({
     let last = performance.now();
     let visible = true;
 
-    // Update mobile-specific shader behaviour
     const updateMobile = () => {
       material.uniforms.uMobile.value = mobileQuery.matches ? 1 : 0;
       resize();

@@ -94,24 +94,24 @@ export default function AboutSection() {
       aria-labelledby="about-heading"
       className="relative mt-20 border-b border-[#8D6748]/20 bg-transparent py-14 sm:py-16 xl:py-[26px]"
     >
-      {/* Same container and side padding as Header, Hero and SelectedWork */}
+
       <div className="mx-auto w-full max-w-[1920px] px-6 sm:px-8 md:px-12 xl:px-[6.2vw]">
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[1.08fr_0.98fr_1.12fr]">
-          {/* Courtyard photograph */}
+
           <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[16/9] md:col-span-2 md:aspect-[2.3/1] xl:col-span-1 xl:aspect-auto xl:min-h-[320px]">
             <Image
-              src="/about-courtyard.webp"
+              src="/images/about-courtyard.webp"
               alt="A sunlit courtyard with an olive tree, terracotta vessel and sculptural architecture"
               fill
               sizes="(max-width: 1279px) 100vw, 34vw"
               className="object-cover object-center transition-transform duration-1000 hover:scale-[1.025]"
             />
 
-            {/* Subtle image treatment */}
+
             <div className="absolute inset-0 bg-gradient-to-t from-[#100C0A]/10 to-transparent" />
           </div>
 
-          {/* About introduction */}
+
           <div className="flex flex-col justify-center py-10 md:py-10 md:pr-8 xl:px-10 xl:py-9">
             <div className="mb-5 flex items-center gap-3">
               <span className="text-[9px] font-medium uppercase tracking-[0.24em] text-[#E0D4C7]">
@@ -157,7 +157,7 @@ export default function AboutSection() {
             </Link>
           </div>
 
-          {/* My approach (with its divider) */}
+
           <div className="relative flex flex-col justify-center pt-10 md:py-10 md:pl-10 xl:py-9 xl:pl-10 xl:pr-8">
             <div className="absolute left-0 right-0 top-0 h-px bg-[#806044]/35 md:bottom-[10%] md:left-0 md:right-auto md:top-[10%] md:h-auto md:w-px" />
 

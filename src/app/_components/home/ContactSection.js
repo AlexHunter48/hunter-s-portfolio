@@ -18,9 +18,9 @@ export default function ContactSection() {
       id="contact"
       className="relative z-10 overflow-hidden border-t border-[#F8F1E8]/10 bg-[#160F0A]/55 py-24 sm:py-32 lg:py-44"
     >
-      {/* Same container and side padding as Header, Hero, SelectedWork and About */}
+
       <div className="relative mx-auto w-full max-w-[1920px] px-6 sm:px-8 md:px-12 xl:px-[6.2vw]">
-        {/* Eyebrow */}
+
         <div className="flex items-center gap-4">
           <span className="h-px w-10 shrink-0 bg-[#F15C24]" />
 
@@ -29,7 +29,7 @@ export default function ContactSection() {
           </span>
         </div>
 
-        {/* Main Content */}
+
         <div className="mt-10 grid gap-12 lg:grid-cols-[1.3fr_0.7fr] lg:items-end">
           <div>
             <h2 className="max-w-[850px] font-display text-[clamp(2.6rem,14.5vw,3.5rem)] font-normal leading-[0.91] tracking-[-0.045em] text-[#F8F1E8] sm:text-[clamp(3.5rem,8vw,8rem)]">
@@ -44,7 +44,7 @@ export default function ContactSection() {
             </p>
           </div>
 
-          {/* Contact Action */}
+
           <div className="lg:justify-self-end lg:pb-2">
             <a
               href="mailto:hello@alexhunter.dev"

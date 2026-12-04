@@ -70,7 +70,7 @@ export default function MyHomeHero() {
     <section className="relative">
       <div className="mx-auto w-full max-w-[1920px] px-6 pb-0 pt-8 sm:px-8 md:px-12 xl:px-[6.2vw]">
         <Link
-          href="/#work"
+          href="/work"
           className="mb-5 inline-flex items-center gap-2 py-2 text-xs text-[#F8F1E8]/80 transition-colors hover:text-[#C58A60]"
         >
           <span aria-hidden="true">←</span>
@@ -119,9 +119,9 @@ export default function MyHomeHero() {
             </div>
           </div>
 
-          {/* Laptop visual */}
+
           <div className="relative -mx-3 flex items-center justify-center sm:mx-0 lg:min-h-[390px]">
-            {/* Box matches the image's own shape on small screens, desktop keeps your original */}
+
             <div className="relative aspect-[2.28/1] w-full max-w-[680px] lg:aspect-[1.45/1]">
               <Image
                 src="/images/hero.webp"
@@ -135,7 +135,7 @@ export default function MyHomeHero() {
           </div>
         </div>
 
-        {/* Project information */}
+
         <div className="grid grid-cols-2 border-y border-[#F8F1E8]/15 py-3 lg:grid-cols-4">
           {projectDetails.map((item, index) => (
             <div

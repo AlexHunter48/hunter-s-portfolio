@@ -24,7 +24,7 @@ const interests = [
 export default function AboutInterests() {
   return (
     <section className="border-y border-white/[0.07] bg-[#15100D]">
-      {/* Same container and side padding as the header and every other section */}
+
       <div className="mx-auto w-full max-w-[1920px] px-6 py-16 sm:px-8 sm:py-20 md:px-12 lg:py-28 xl:px-[6.2vw]">
         <div className="mb-10 flex flex-col justify-between gap-6 sm:mb-14 lg:flex-row lg:items-end">
           <div>

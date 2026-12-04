@@ -5,13 +5,24 @@ import RibbonScene from "@/app/_components/home/RibbonScene";
 import FinoraHero from "@/app/_components/projects/finora/FinoraHero";
 import FinoraStory from "@/app/_components/projects/finora/FinoraStory";
 
+export const metadata = {
+  title: "Finora — Personal Finance Platform",
+  description:
+    "A personal finance platform that helps users track spending, manage subscriptions and never miss a renewal. A case study by Opia prosper.",
+  openGraph: {
+    title: "Finora — Personal Finance Platform | Opia Prosper",
+    description:
+      "A personal finance platform that helps users track spending, manage subscriptions and never miss a renewal. A case study by Opia prosper.",
+  },
+};
+
 export default function FinoraPage() {
   return (
     <main
       id="top"
       className="relative isolate min-h-screen overflow-hidden bg-[#160F0A]"
     >
-      {/* Background ambience */}
+
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10"
@@ -21,7 +32,7 @@ export default function FinoraPage() {
         }}
       />
 
-      {/* Shared ribbon artwork */}
+
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"

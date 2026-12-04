@@ -4,6 +4,17 @@ import Header from "@/app/_components/shared/Header";
 import Footer from "@/app/_components/home/Footer";
 import RibbonScene from "@/app/_components/home/RibbonScene";
 
+export const metadata = {
+  title: "MyHome — Property Marketplace for Nigeria",
+  description:
+    "A modern property marketplace connecting owners directly with buyers and renters through map-based discovery and real-time messaging.",
+  openGraph: {
+    title: "MyHome — Property Marketplace for Nigeria | Opia Prosper",
+    description:
+      "A modern property marketplace connecting owners directly with buyers and renters through map-based discovery and real-time messaging.",
+  },
+};
+
 export default function MyHomePage() {
   return (
     <main

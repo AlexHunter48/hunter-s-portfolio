@@ -9,7 +9,7 @@ const navigation = [
 
 function Copyright() {
   return (
-    <span>© {new Date().getFullYear()} Alex Hunter. All rights reserved.</span>
+    <span>© {new Date().getFullYear()} Opia prosper. All rights reserved.</span>
   );
 }
 

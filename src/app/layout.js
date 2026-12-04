@@ -19,10 +19,30 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export const metadata = {
-  title: "Alex Hunter — Independent Problem Solver",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Opia Prosper — Software Engineer & Creative Developer",
+    template: "%s | Opia Prosper",
+  },
   description:
-    "I approach complex problems with curiosity and build thoughtful software solutions.",
+    "Independent problem solver building thoughtful web applications and digital products that matter.",
+  openGraph: {
+    title: "Opia Prosper — Software Engineer & Creative Developer",
+    description:
+      "Independent problem solver building thoughtful web applications and digital products that matter.",
+    siteName: "Opia Prosper",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default function RootLayout({ children }) {

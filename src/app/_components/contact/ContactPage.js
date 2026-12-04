@@ -15,7 +15,7 @@ import Link from "next/link";
 import Footer from "../home/Footer";
 import Image from "next/image";
 
-const EMAIL = "opiaprosper64@gmail.com";
+const EMAIL = "hello@builtbyprosper.com";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -52,10 +52,10 @@ export default function ContactPage() {
 
   return (
     <section className="text-[#F5EEE6]">
-      {/* Same container and side padding as the header and every other page */}
+
       <div className="mx-auto w-full max-w-[1920px] px-6 pb-20 pt-14 sm:px-8 sm:pb-24 sm:pt-20 md:px-12 lg:pt-24 xl:px-[6.2vw]">
         <div className="mb-14 grid items-center gap-10 sm:mb-20 sm:gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-          {/* Left: Heading and introduction */}
+
           <div>
             <div className="mb-6 flex items-center gap-3 sm:mb-8">
               <span className="h-px w-11 shrink-0 bg-[#F15C24]" />
@@ -276,7 +276,7 @@ export default function ContactPage() {
         </div>
 
         <div className="mt-16 flex flex-col gap-4 border-t border-white/10 pt-7 text-[10px] uppercase tracking-[0.2em] text-white/30 sm:mt-20 sm:flex-row sm:items-center sm:justify-between">
-          <span>Alex — Portfolio</span>
+          <span>Prosper — Portfolio</span>
         </div>
       </div>
     </section>

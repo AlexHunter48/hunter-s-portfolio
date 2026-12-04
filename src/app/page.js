@@ -9,11 +9,10 @@ import PerspectiveSection from "./_components/home/PersperctiveSection";
 import ContactSection from "./_components/home/ContactSection";
 import Footer from "./_components/home/Footer";
 
-// keep your existing Header and Hero imports
 export default function Home() {
   return (
     <main className="relative isolate min-h-svh overflow-x-clip bg-[#160F0A]">
-      {/* Warm atmospheric background */}
+
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-x-0 top-0 z-0 h-[100lvh]"
@@ -23,7 +22,7 @@ export default function Home() {
         }}
       />
 
-      {/* Persistent animated artwork */}
+
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[100lvh] overflow-hidden"
@@ -33,19 +32,19 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Page content */}
+
       <div className="relative z-10 overflow-x-clip">
         <Header />
         <Hero />
         <SelectedWork />
-        {/* <PerspectiveSection /> */}
+
         <AboutSection />
         <ContactSection />
         <Footer />
 
-        {/* Future sections */}
-        {/* <QuoteSection /> */}
-        {/* <ContactSection /> */}
+
+
+
       </div>
     </main>
   );

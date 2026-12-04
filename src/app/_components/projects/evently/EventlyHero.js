@@ -76,7 +76,7 @@ export default function EventlyHero() {
     <section className="relative px-6 pb-0 pt-8 sm:px-10 lg:px-[7%]">
       <div className="mx-auto max-w-[1440px]">
         <Link
-          href="/#work"
+          href="/work"
           className="mb-9 inline-flex items-center gap-2 text-xs text-[#F8F1E8]/80 transition-colors hover:text-[#C58A60]"
         >
           <span aria-hidden="true">←</span>
@@ -115,11 +115,11 @@ export default function EventlyHero() {
             </div>
           </div>
 
-          {/* Project visual */}
+
           <div className="relative -mx-3 flex min-h-[260px] items-center justify-center sm:mx-0 lg:min-h-[390px]">
             <div className="relative aspect-[1.45/1] w-full max-w-[680px]">
               <Image
-                src="/evently-hero.webp"
+                src="/images/evently-hero.webp"
                 alt="Evently event discovery platform"
                 fill
                 priority
@@ -130,7 +130,7 @@ export default function EventlyHero() {
           </div>
         </div>
 
-        {/* Project information */}
+
         <div className="grid grid-cols-2 border-y border-[#F8F1E8]/15 py-3 lg:grid-cols-4">
           {projectDetails.map((item, index) => (
             <div

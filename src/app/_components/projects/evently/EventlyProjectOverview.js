@@ -218,7 +218,7 @@ export default function EventlyProjectOverview() {
   return (
     <section className="relative px-6 sm:px-10 lg:px-[7%]">
       <div className="mx-auto max-w-[1440px]">
-        {/* Opportunity and solution */}
+
         <div className="grid items-center gap-7 border-b border-[#F8F1E8]/15 py-6 md:grid-cols-[1fr_0.8fr_1fr] md:gap-7">
           <div>
             <SectionHeading>The challenge</SectionHeading>

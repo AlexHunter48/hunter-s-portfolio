@@ -30,9 +30,9 @@ export default function Hero() {
         xl:px-[6.2vw]
       "
     >
-      {/* Main Hero Content */}
+
       <div className="w-full">
-        {/* Eyebrow */}
+
         <div className="flex items-center gap-4 sm:gap-5">
           <span className="h-px w-9 shrink-0 bg-[#F8F1E8]/30 sm:w-14" />
 
@@ -43,7 +43,7 @@ export default function Hero() {
           </p>
         </div>
 
-        {/* Headline */}
+
         <h1
           className="
             mt-8 max-w-[1000px]
@@ -56,29 +56,29 @@ export default function Hero() {
             md:leading-[0.92] md:tracking-[-0.03em]
           "
         >
-          Independent
+          Digital Product
           <br />
-          Problem Solver.
+          Engineer.
         </h1>
 
-        {/* Supporting Statement */}
+
         <div className="mt-8 flex items-center gap-4 sm:mt-9 sm:gap-6">
           <span className="h-[2px] w-12 shrink-0 bg-[#F15C24] sm:w-24" />
 
           <p className="text-[0.65rem] font-medium uppercase leading-[1.7] tracking-[0.16em] text-[#F8F1E8] sm:text-sm sm:tracking-[0.2em]">
-            Building digital
+            Turning Complex Problems Into
             <br />
-            experiences that matter.
+            Thoughtful Digital Experiences.
           </p>
         </div>
 
-        {/* Accent Line */}
+
         <span className="mt-5 block h-px w-14 bg-gradient-to-r from-[#F8F1E8]/30 to-transparent sm:w-16" />
 
-        {/* Actions */}
+
         <div className="mt-8 flex items-center gap-7 sm:mt-9 sm:gap-9">
           <Link
-            href="#work"
+            href="/work"
             className="
               inline-flex h-11 items-center gap-2 rounded-full
               bg-[#F8F1E8] px-6
@@ -93,7 +93,7 @@ export default function Hero() {
           </Link>
 
           <Link
-            href="#about"
+            href="/about"
             className="
               text-xs font-medium text-[#F8F1E8]
               transition-opacity duration-300
@@ -106,7 +106,7 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Services */}
+
       <ul
         className="
           mt-20 grid w-full grid-cols-1
@@ -146,7 +146,7 @@ export default function Hero() {
         ))}
       </ul>
 
-      {/* Scroll Indicator — Desktop */}
+
       <div className="absolute bottom-12 left-[3.9vw] hidden flex-col items-center gap-4 md:flex">
         <span className="rotate-180 text-[0.6rem] uppercase tracking-[0.3em] text-[#F8F1E8]/70 [writing-mode:vertical-rl]">
           Scroll

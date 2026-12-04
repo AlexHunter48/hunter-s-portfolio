@@ -92,9 +92,9 @@ function ProjectImage({ src, alt, sizes = "(max-width: 1023px) 100vw, 50vw" }) {
 export default function ProjectOverview() {
   return (
     <section className="relative">
-      {/* Same container and side padding as the header and every other page */}
+
       <div className="mx-auto w-full max-w-[1920px] px-6 sm:px-8 md:px-12 xl:px-[6.2vw]">
-        {/* Opportunity, image, solution */}
+
         <div className="grid items-start gap-7 border-b border-[#F8F1E8]/15 py-6 md:grid-cols-2 md:gap-x-10 md:gap-y-8 lg:grid-cols-[1fr_0.8fr_1fr] lg:items-center lg:gap-7">
           <div className="order-1">
             <SectionHeading>The opportunity</SectionHeading>
@@ -127,7 +127,7 @@ export default function ProjectOverview() {
           </div>
         </div>
 
-        {/* Property discovery */}
+
         <div className="grid items-center gap-7 border-b border-[#F8F1E8]/15 py-6 lg:grid-cols-[0.7fr_1.3fr] lg:gap-10 xl:grid-cols-[0.48fr_1.52fr]">
           <div>
             <SectionHeading>Property discovery</SectionHeading>
@@ -148,7 +148,7 @@ export default function ProjectOverview() {
           />
         </div>
 
-        {/* Location intelligence: text first on phones and iPad, image left on desktop */}
+
         <div className="grid items-center gap-7 border-b border-[#F8F1E8]/15 py-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
           <div className="order-2 lg:order-1">
             <ProjectImage
@@ -170,7 +170,7 @@ export default function ProjectOverview() {
           </div>
         </div>
 
-        {/* Real-time communication */}
+
         <div className="grid items-center gap-7 border-b border-[#F8F1E8]/15 py-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-10">
           <div>
             <SectionHeading>Real-time communication</SectionHeading>
@@ -185,13 +185,13 @@ export default function ProjectOverview() {
           </div>
 
           <ProjectImage
-            src="/messaging.webp"
+            src="/images/messaging.webp"
             alt="MyHome messaging interface showing a conversation between a property seeker and an owner"
             sizes="(max-width: 1023px) 100vw, 55vw"
           />
         </div>
 
-        {/* Tech stack and impact */}
+
         <div className="grid gap-8 py-7 lg:grid-cols-[1fr_1fr] lg:gap-10">
           <div>
             <SectionHeading>Tech stack</SectionHeading>

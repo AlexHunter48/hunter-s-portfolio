@@ -3,7 +3,7 @@ import { ArrowUpRight, Award } from "lucide-react";
 export default function AboutCertificates() {
   return (
     <section className="border-t border-white/10">
-      {/* Same container and side padding as the header and every other section */}
+
       <div className="mx-auto w-full max-w-[1920px] px-6 py-16 sm:px-8 sm:py-24 md:px-12 lg:py-28 xl:px-[6.2vw]">
         <div className="mb-10 sm:mb-12">
           <span className="text-[10px] uppercase tracking-[0.3em] text-[#F15C24]">

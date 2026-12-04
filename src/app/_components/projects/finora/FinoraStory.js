@@ -97,7 +97,7 @@ const techStack = [
 export default function Story() {
   return (
     <section className="relative">
-      {/* Same container and side padding as the header and every other page */}
+
       <div className="mx-auto w-full max-w-[1920px] px-6 sm:px-8 md:px-12 xl:px-[6.2vw]">
         <div className="grid grid-cols-1 gap-10 border-b border-[#493126] py-10 lg:grid-cols-2 lg:gap-16 lg:py-12">
           <div>
@@ -134,17 +134,17 @@ export default function Story() {
           </div>
 
           <ProjectImage
-            src="/transactions2.webp"
+            src="/images/transactions2.webp"
             alt="Finora transaction dashboard showing income, expenses and net position"
             className="aspect-[1.65/1] max-h-[340px]"
           />
         </div>
 
-        {/* Subscription management: text first on phones and iPad, image left on desktop */}
+
         <div className="grid grid-cols-1 items-center gap-8 border-b border-[#493126] py-10 lg:grid-cols-[1fr_0.9fr] lg:gap-14 lg:py-12">
           <div className="order-2 flex justify-center lg:order-1">
             <ProjectImage
-              src="/subscriptions.webp"
+              src="/images/subscriptions.webp"
               alt="Finora subscription dashboard showing upcoming recurring payments"
               className="aspect-[1.05/1] w-full max-w-[490px]"
             />
@@ -189,7 +189,7 @@ export default function Story() {
             />
 
             <ProjectImage
-              src="/watchdog.webp"
+              src="/images/watchdog.webp"
               alt="Finora Watchdog subscription renewal reminder displayed on a smartphone"
               className="relative z-10 aspect-[1.15/1] w-full max-w-[540px]"
               imageClassName="object-contain"

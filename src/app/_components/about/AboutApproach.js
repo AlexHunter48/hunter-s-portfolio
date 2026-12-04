@@ -4,10 +4,10 @@ export default function AboutApproach() {
   return (
     <section className="mx-auto w-full max-w-[1920px] px-6 py-16 sm:px-8 sm:py-20 md:px-12 lg:py-32 xl:px-[6.2vw]">
       <div className="grid items-center gap-10 sm:gap-12 lg:grid-cols-2 lg:gap-14 xl:gap-20">
-        {/* Chess visual */}
+
         <div className="relative overflow-hidden border border-white/10 bg-[#17110E]">
           <Image
-            src="/pawn.webp"
+            src="/images/pawn.webp"
             alt="A chess pawn looking into a mirror and seeing a king"
             width={1200}
             height={960}
@@ -22,7 +22,7 @@ export default function AboutApproach() {
           </span>
         </div>
 
-        {/* Mindset */}
+
         <div>
           <span className="text-[10px] uppercase tracking-[0.3em] text-[#F15C24]">
             02 / The mindset

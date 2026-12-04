@@ -12,7 +12,7 @@ const navigation = [
   { label: "Contact", href: "/contact" },
 ];
 
-const EMAIL = "hello@alexhunter.dev";
+const EMAIL = "hello@builtbyprosper.com";
 
 const socials = [
   { label: "GitHub", href: "https://github.com/AlexHunter48" },
@@ -137,7 +137,7 @@ export default function Header() {
           onClick={close}
           className="font-display text-[1.75rem] leading-none tracking-[0.01em] text-[#F8F1E8]"
         >
-          ALEX HUNTER<span className="ml-1 text-[#F15C24]">.</span>
+          Opia Prosper<span className="ml-1 text-[#F15C24]">.</span>
         </Link>
 
         <nav className="hidden items-center gap-10 md:flex">
@@ -151,11 +151,11 @@ export default function Header() {
             </Link>
           ))}
           <span aria-hidden className="h-7 w-px bg-[#F8F1E8]/20" />
-          {/* <ThemeToggle /> */}
+
         </nav>
 
         <div className="flex items-center gap-3 md:hidden">
-          {/* <ThemeToggle /> */}
+
 
           <button
             ref={buttonRef}

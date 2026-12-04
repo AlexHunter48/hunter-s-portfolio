@@ -5,9 +5,9 @@ import { ArrowUpRight } from "lucide-react";
 export default function AboutHero() {
   return (
     <section className="relative">
-      {/* Same container and side padding as the header and every other section */}
+
       <div className="mx-auto grid w-full max-w-[1920px] items-center gap-10 px-6 pb-16 pt-8 sm:px-8 sm:pb-20 sm:pt-12 md:grid-cols-2 md:px-12 lg:gap-16 lg:pb-28 lg:pt-14 xl:gap-20 xl:px-[6.2vw]">
-        {/* Text: second on phones, left on tablets and up */}
+
         <div className="relative z-10 order-2 md:order-1">
           <div className="mb-6 flex items-center gap-3 md:mb-8">
             <span className="h-px w-10 shrink-0 bg-[#F15C24]" />
@@ -61,14 +61,14 @@ export default function AboutHero() {
           </div>
         </div>
 
-        {/* Photo: first on phones, right on tablets and up */}
+
         <div className="relative order-1 mx-auto w-full max-w-[480px] md:order-2 md:mx-0 md:ml-auto md:max-w-none md:w-[min(100%,540px,max(240px,calc((100svh_-_175px)_*_0.644)))]">
           <div className="pointer-events-none absolute -right-4 -top-8 h-48 w-48 rounded-full bg-[#F15C24]/10 blur-[100px] sm:-right-8" />
 
           <div className="relative aspect-[1019/1582] w-full overflow-hidden border border-[#6F5140]/30 bg-[#17110E]">
             <Image
-              src="/alex-about.webp"
-              alt="Alex Hunter"
+              src="/images/alex-about.webp"
+              alt="Opia prosper"
               fill
               priority
               sizes="(max-width: 767px) 90vw, 42vw"
